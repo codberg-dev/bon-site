@@ -1,6 +1,7 @@
 name: 사이트 파일 점검
 
-# 이 저장소는 완성 파일만 둔다 (빌드는 codberg-dev/bon-docs CI). 여기서는 깨진 링크·빠진 파일·공개 주소만 본다.
+# 이 저장소는 완성 파일만 둔다 (백서 빌드는 codberg-dev/bon-docs CI). 여기서는 깨진 링크·빠진 파일·공개 주소를 보고,
+# 토큰 정보·FAQ 페이지(token/, .github/scripts/build-token-pages.mjs)가 최신인지와 단위 테스트를 돌린다.
 # 배포 단계 없음 — GitHub Pages 는 저장소 설정 그대로.
 on:
   pull_request:
@@ -22,3 +23,8 @@ jobs:
           node-version: 22
       - name: 페이지·PDF·링크·OG·sitemap 점검
         run: node .github/scripts/check-site.mjs
+      # 토큰 정보·FAQ 페이지(token/)가 백서 페이지 값·문구 파일로 다시 만든 결과와 같은지
+      - name: 토큰 정보 페이지 최신 확인
+        run: node .github/scripts/build-token-pages.mjs --check
+      - name: 단위 테스트 (node:test)
+        run: node --test ".github/scripts/*.test.mjs"
